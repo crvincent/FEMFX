@@ -66,12 +66,7 @@ public:
     SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator++(){for(int i=0;i<4;++i)mData[i]+=1.0f;return *this;}
     SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator--(){for(int i=0;i<4;++i)mData[i]-=1.0f;return *this;}
     SIMD_VECTORMATH_FORCE_INLINE const Soa4Float operator-()const{Soa4Float r;for(int i=0;i<4;++i)r.mData[i]=-mData[i];return r;}
-    // Windows ARM32 MSVC crashes here.
-    #if defined(_WIN32) && (defined(_M_ARM64) || defined(__aarch64__))
-    SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator=(const Soa4Float& v) = default;
-    #else
     SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator=(const Soa4Float& v){for(int i=0;i<4;++i)mData[i]=v.mData[i];return *this;}
-    #endif
     SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator*=(const Soa4Float& v){for(int i=0;i<4;++i)mData[i]*=v.mData[i];return *this;}
     SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator/=(const Soa4Float& v){for(int i=0;i<4;++i)mData[i]/=v.mData[i];return *this;}
     SIMD_VECTORMATH_FORCE_INLINE Soa4Float& operator+=(const Soa4Float& v){for(int i=0;i<4;++i)mData[i]+=v.mData[i];return *this;}
