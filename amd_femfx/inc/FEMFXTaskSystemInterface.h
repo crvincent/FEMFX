@@ -51,6 +51,9 @@ namespace AMD
     // Prototype for a FEMFX task function
     typedef void(*FmTaskFuncCallback)(void* taskData, int32_t taskBeginIndex, int32_t taskEndIndex);
 
+    // Async tasks need to be executed using this function, which starts a loop that will pick up subsequent tasks set by FmSetNextTask()
+    void FmExecuteTask(FmTaskFuncCallback taskFunc, void* taskData, int32_t taskBeginIndex, int32_t taskEndIndex);
+
     // Submit asynchronous task to task scheduler, which should run FmExecuteTask with TaskFunc, taskData and taskIndex arguments
     typedef void(*FmSubmitAsyncTaskCallback)(const char* taskName, FmTaskFuncCallback TaskFunc, void* taskData, int32_t taskBeginIndex, int32_t taskEndIndex);
 
