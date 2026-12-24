@@ -81,6 +81,18 @@ target_compile_definitions(amd_femfx
 target_compile_definitions(amd_femfx PRIVATE
     $<$<CONFIG:Debug>:_DEBUG>)
 
+if(FEMFX_IS_ARM64)
+    if(APPLE)
+        target_compile_definitions(amd_femfx PRIVATE
+            HWY_BROKEN_NEON_BF16=HWY_NEON_BF16)
+    elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        target_compile_definitions(amd_femfx PRIVATE
+            HWY_BROKEN_SVE=HWY_SVE|HWY_SVE_256
+            HWY_BROKEN_SVE2=HWY_SVE2
+            HWY_BROKEN_SVE2_128=HWY_SVE2_128)
+    endif()
+endif()
+
 # Windows and common 64-bit integer widths are part of the legacy implementation.
 if(WIN32)
     target_compile_definitions(amd_femfx PRIVATE WIN32 NOMINMAX)
